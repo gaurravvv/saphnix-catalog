@@ -1,476 +1,499 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Saphnix Life Sciences — Product Catalogs</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-<style>
-  /* ── Tokens ─────────────────────────────────────── */
-  :root {
-    --navy:   #0d1f3c;
-    --navy2:  #162d54;
-    --gold:   #c9a84c;
-    --gold2:  #e8c97a;
-    --cream:  #f8f5ef;
-    --white:  #ffffff;
-    --text:   #1a2b47;
-    --muted:  #5a6e8a;
-    --border: #d6cebb;
-    --card-shadow: 0 4px 24px rgba(13,31,60,0.13);
-    --radius: 14px;
-  }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saphnix Life Sciences — Product Catalogs</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* ── Tokens ─────────────────────────────────────── */
+    :root {
+      --navy: #0d1f3c;
+      --navy2: #162d54;
+      --gold: #c9a84c;
+      --gold2: #e8c97a;
+      --cream: #f8f5ef;
+      --white: #ffffff;
+      --text: #1a2b47;
+      --muted: #5a6e8a;
+      --border: #d6cebb;
+      --card-shadow: 0 4px 24px rgba(13, 31, 60, 0.13);
+      --radius: 14px;
+    }
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  body {
-    font-family: 'Inter', sans-serif;
-    background: var(--cream);
-    color: var(--text);
-    min-height: 100vh;
-  }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+    }
 
-  /* ── Header ─────────────────────────────────────── */
-  header {
-    background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 60%, #1a3a6b 100%);
-    padding: 0;
-    position: relative;
-    overflow: hidden;
-  }
+    /* ── Header ─────────────────────────────────────── */
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 60%, #1a3a6b 100%);
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
 
-  header::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 60% 80% at 80% 50%, rgba(201,168,76,0.12) 0%, transparent 70%),
-      radial-gradient(ellipse 40% 60% at 10% 20%, rgba(201,168,76,0.07) 0%, transparent 60%);
-    pointer-events: none;
-  }
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 80% 50%, rgba(201, 168, 76, 0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 10% 20%, rgba(201, 168, 76, 0.07) 0%, transparent 60%);
+      pointer-events: none;
+    }
 
-  .header-inner {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 36px 24px 32px;
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    position: relative;
-    z-index: 1;
-  }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 32px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      position: relative;
+      z-index: 1;
+    }
 
-  /* Logo monogram */
-  .logo-mark {
-    width: 64px;
-    height: 64px;
-    border-radius: 16px;
-    background: linear-gradient(145deg, var(--gold) 0%, var(--gold2) 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    box-shadow: 0 4px 20px rgba(201,168,76,0.35);
-  }
+    /* Brand Logo styling */
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
 
-  .logo-mark svg {
-    width: 44px;
-    height: 44px;
-  }
+    .brand-logo {
+      height: 52px;
+      width: auto;
+      display: block;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.15));
+    }
 
-  .header-text h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(1.7rem, 4vw, 2.4rem);
-    font-weight: 700;
-    color: var(--white);
-    letter-spacing: 0.01em;
-    line-height: 1.1;
-  }
+    /* Accessibility/SEO visually hidden text */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
 
-  .header-text p {
-    margin-top: 6px;
-    font-size: 0.82rem;
-    font-weight: 400;
-    color: var(--gold2);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
+    .header-text {
+      border-left: 1px solid rgba(255, 255, 255, 0.18);
+      padding-left: 20px;
+    }
 
-  /* Gold divider line */
-  .gold-rule {
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    margin: 0 auto;
-    max-width: 960px;
-  }
+    .header-text p {
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--gold2);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
 
-  /* ── Main layout ─────────────────────────────────── */
-  main {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 48px 24px 64px;
-  }
+    /* Gold divider line */
+    .gold-rule {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto;
+      max-width: 960px;
+    }
 
-  .section-label {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 10px;
-  }
+    /* ── Main layout ─────────────────────────────────── */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+    }
 
-  .section-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(1.4rem, 3vw, 2rem);
-    font-weight: 600;
-    color: var(--navy);
-    margin-bottom: 32px;
-  }
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
 
-  /* ── Catalog grid ────────────────────────────────── */
-  .catalog-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 22px;
-  }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 32px;
+    }
 
-  .catalog-card {
-    background: var(--white);
-    border-radius: var(--radius);
-    box-shadow: var(--card-shadow);
-    border: 1px solid var(--border);
-    overflow: hidden;
-    cursor: pointer;
-    transition: transform 0.22s ease, box-shadow 0.22s ease;
-    display: flex;
-    flex-direction: column;
-  }
+    /* ── Catalog grid ────────────────────────────────── */
+    .catalog-grid {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px 0;
+    }
 
-  .catalog-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 40px rgba(13,31,60,0.18);
-  }
+    .catalog-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 380px;
+    }
 
-  .catalog-card:focus-visible {
-    outline: 3px solid var(--gold);
-    outline-offset: 3px;
-  }
+    .catalog-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 40px rgba(13, 31, 60, 0.18);
+    }
 
-  .card-cover {
-    height: 160px;
-    background: linear-gradient(140deg, var(--navy) 0%, var(--navy2) 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
-  }
+    .catalog-card:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
 
-  .card-cover::after {
-    content: '';
-    position: absolute;
-    bottom: -18px;
-    right: -18px;
-    width: 80px;
-    height: 80px;
-    background: rgba(201,168,76,0.15);
-    border-radius: 50%;
-  }
+    .card-cover {
+      height: 200px;
+      background: linear-gradient(140deg, var(--navy) 0%, var(--navy2) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
 
-  .card-cover-icon {
-    font-size: 2.8rem;
-    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
-    position: relative;
-    z-index: 1;
-  }
+    .card-cover::after {
+      content: '';
+      position: absolute;
+      bottom: -18px;
+      right: -18px;
+      width: 80px;
+      height: 80px;
+      background: rgba(201, 168, 76, 0.15);
+      border-radius: 50%;
+    }
 
-  .card-cover-num {
-    position: absolute;
-    top: 12px;
-    right: 14px;
-    font-size: 0.65rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    color: var(--gold2);
-    opacity: 0.8;
-  }
+    .card-cover-icon {
+      font-size: 2.8rem;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+      position: relative;
+      z-index: 1;
+    }
 
-  .card-body {
-    padding: 18px 18px 20px;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 12px;
-  }
+    .card-cover-num {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--gold2);
+      opacity: 0.8;
+    }
 
-  .card-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: var(--navy);
-    line-height: 1.3;
-  }
+    .card-body {
+      padding: 18px 18px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
 
-  .card-meta {
-    font-size: 0.73rem;
-    color: var(--muted);
-    font-weight: 400;
-  }
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.3;
+    }
 
-  .card-btn {
-    margin-top: 4px;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--gold);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    transition: gap 0.18s;
-  }
+    .card-meta {
+      font-size: 0.73rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
 
-  .catalog-card:hover .card-btn { gap: 10px; }
+    .card-btn {
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: gap 0.18s;
+    }
 
-  /* ── PDF Viewer overlay ──────────────────────────── */
-  .viewer-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    background: rgba(10,18,35,0.88);
-    backdrop-filter: blur(6px);
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    padding: 0;
-  }
+    .catalog-card:hover .card-btn {
+      gap: 10px;
+    }
 
-  .viewer-overlay.active { display: flex; }
+    /* ── PDF Viewer overlay ──────────────────────────── */
+    .viewer-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(10, 18, 35, 0.88);
+      backdrop-filter: blur(6px);
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0;
+    }
 
-  .viewer-bar {
-    width: 100%;
-    background: var(--navy);
-    padding: 14px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    border-bottom: 1px solid rgba(201,168,76,0.2);
-    flex-shrink: 0;
-  }
+    .viewer-overlay.active {
+      display: flex;
+    }
 
-  .viewer-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: var(--white);
-    flex: 1;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
+    .viewer-bar {
+      width: 100%;
+      background: var(--navy);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+      flex-shrink: 0;
+    }
 
-  .viewer-controls {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
-  }
+    .viewer-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--white);
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
 
-  .page-info {
-    font-size: 0.8rem;
-    color: var(--gold2);
-    min-width: 80px;
-    text-align: center;
-  }
+    .viewer-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
 
-  .ctrl-btn {
-    background: rgba(201,168,76,0.12);
-    border: 1px solid rgba(201,168,76,0.3);
-    color: var(--gold2);
-    border-radius: 8px;
-    width: 34px;
-    height: 34px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    font-size: 1.1rem;
-    transition: background 0.15s;
-  }
+    .page-info {
+      font-size: 0.8rem;
+      color: var(--gold2);
+      min-width: 80px;
+      text-align: center;
+    }
 
-  .ctrl-btn:hover { background: rgba(201,168,76,0.25); }
-  .ctrl-btn:disabled { opacity: 0.35; cursor: default; }
+    .ctrl-btn {
+      background: rgba(201, 168, 76, 0.12);
+      border: 1px solid rgba(201, 168, 76, 0.3);
+      color: var(--gold2);
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: background 0.15s;
+    }
 
-  .close-btn {
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.18);
-    color: var(--white);
-    border-radius: 8px;
-    width: 34px;
-    height: 34px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    font-size: 1.1rem;
-    transition: background 0.15s;
-  }
+    .ctrl-btn:hover {
+      background: rgba(201, 168, 76, 0.25);
+    }
 
-  .close-btn:hover { background: rgba(255,255,255,0.18); }
+    .ctrl-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
 
-  .viewer-canvas-wrap {
-    flex: 1;
-    overflow: auto;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    padding: 24px 16px;
-    width: 100%;
-  }
+    .close-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--white);
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: background 0.15s;
+    }
 
-  #pdf-canvas {
-    display: block;
-    border-radius: 8px;
-    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
-    max-width: 100%;
-    background: white;
-  }
+    .close-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
 
-  .viewer-loading {
-    color: var(--gold2);
-    font-size: 0.85rem;
-    letter-spacing: 0.08em;
-    margin: auto;
-    padding: 60px 0;
-  }
+    .viewer-canvas-wrap {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 24px 16px;
+      width: 100%;
+    }
 
-  /* ── Footer ──────────────────────────────────────── */
-  footer {
-    background: var(--navy);
-    text-align: center;
-    padding: 24px;
-    font-size: 0.75rem;
-    color: rgba(255,255,255,0.35);
-    letter-spacing: 0.06em;
-    border-top: 1px solid rgba(201,168,76,0.15);
-  }
+    #pdf-canvas {
+      display: block;
+      border-radius: 8px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+      max-width: 100%;
+      background: white;
+    }
 
-  footer span { color: var(--gold); }
+    .viewer-loading {
+      color: var(--gold2);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      margin: auto;
+      padding: 60px 0;
+    }
 
-  /* ── Responsive ──────────────────────────────────── */
-  @media (max-width: 500px) {
-    .header-inner { flex-direction: column; text-align: center; }
-    .viewer-bar { flex-wrap: wrap; }
-    .page-info { min-width: 60px; font-size: 0.72rem; }
-  }
-</style>
+    /* ── Footer ──────────────────────────────────────── */
+    footer {
+      background: var(--navy);
+      text-align: center;
+      padding: 24px;
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.35);
+      letter-spacing: 0.06em;
+      border-top: 1px solid rgba(201, 168, 76, 0.15);
+    }
+
+    footer span {
+      color: var(--gold);
+    }
+
+    /* ── Responsive ──────────────────────────────────── */
+    @media (max-width: 500px) {
+      .header-inner {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+      }
+
+      .header-text {
+        border-left: none;
+        padding-left: 0;
+      }
+
+      .viewer-bar {
+        flex-wrap: wrap;
+      }
+
+      .page-info {
+        min-width: 60px;
+        font-size: 0.72rem;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<!-- ── Header ──────────────────────────────────────────── -->
-<header>
-  <div class="header-inner">
-    <div class="logo-mark">
-      <!-- Saphnix "S" monogram in SVG -->
-      <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <text x="5" y="35" font-family="Cormorant Garamond, Georgia, serif"
-              font-size="36" font-weight="700" fill="#0d1f3c">S</text>
-        <circle cx="38" cy="10" r="5" fill="#0d1f3c" opacity="0.6"/>
-        <circle cx="32" cy="6" r="3" fill="#0d1f3c" opacity="0.35"/>
-      </svg>
+  <!-- ── Header ──────────────────────────────────────────── -->
+  <header>
+    <div class="header-inner">
+      <div class="logo-wrap">
+        <img src="saphnix-logo-white.svg" alt="Saphnix Life Sciences" class="brand-logo" />
+        <h1 class="sr-only">Saphnix Life Sciences</h1>
+      </div>
+      <div class="header-text">
+        <p>Product Catalog Library</p>
+      </div>
     </div>
-    <div class="header-text">
-      <h1>Saphnix Life Sciences</h1>
-      <p>Product Catalog Library</p>
+    <div class="gold-rule"></div>
+  </header>
+
+  <!-- ── Main ────────────────────────────────────────────── -->
+  <main>
+    <div class="section-label">Product Portfolio</div>
+    <div class="section-title">Official Product Catalog</div>
+
+    <div class="catalog-grid" id="catalog-grid">
+      <!-- Cards injected by JS from CATALOGS config below -->
+    </div>
+  </main>
+
+  <!-- ── Footer ──────────────────────────────────────────── -->
+  <footer>
+    © 2025 <span>Saphnix Life Sciences Pvt. Ltd.</span> · All rights reserved
+  </footer>
+
+  <!-- ── PDF Viewer overlay ───────────────────────────────── -->
+  <div class="viewer-overlay" id="viewer" role="dialog" aria-modal="true" aria-label="PDF Viewer">
+    <div class="viewer-bar">
+      <div class="viewer-title" id="viewer-title"></div>
+      <div class="viewer-controls">
+        <button class="ctrl-btn" id="prev-btn" title="Previous page" disabled>&#8249;</button>
+        <div class="page-info" id="page-info">Page 1 / 1</div>
+        <button class="ctrl-btn" id="next-btn" title="Next page">&#8250;</button>
+        <button class="close-btn" id="close-btn" title="Close">&#10005;</button>
+      </div>
+    </div>
+    <div class="viewer-canvas-wrap">
+      <div class="viewer-loading" id="viewer-loading">Loading catalog…</div>
+      <canvas id="pdf-canvas" style="display:none;"></canvas>
     </div>
   </div>
-  <div class="gold-rule"></div>
-</header>
 
-<!-- ── Main ────────────────────────────────────────────── -->
-<main>
-  <div class="section-label">Our Collections</div>
-  <div class="section-title">Browse Product Catalogs</div>
+  <!-- ── PDF.js CDN ───────────────────────────────────────── -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    /* ════════════════════════════════════════════════
+       ▶  CONFIGURE YOUR CATALOGS HERE
+       ════════════════════════════════════════════════
+       Add or remove entries from this array.
+       - file: path to your PDF (relative to this HTML file)
+       - title: display name
+       - description: short subtitle shown on card
+       - icon: any emoji that fits your product category
+    */
+    const CATALOGS = [
+      {
+        file: "product_card.pdf",
+        title: "Official Product Catalog",
+        description: "Complete range of pharmaceutical formulations (WHO-GMP Certified)",
+        icon: "💊"
+      }
+    ];
+    /* ════════════════════════════════════════════════ */
 
-  <div class="catalog-grid" id="catalog-grid">
-    <!-- Cards injected by JS from CATALOGS config below -->
-  </div>
-</main>
-
-<!-- ── Footer ──────────────────────────────────────────── -->
-<footer>
-  © 2025 <span>Saphnix Life Sciences Pvt. Ltd.</span> · All rights reserved
-</footer>
-
-<!-- ── PDF Viewer overlay ───────────────────────────────── -->
-<div class="viewer-overlay" id="viewer" role="dialog" aria-modal="true" aria-label="PDF Viewer">
-  <div class="viewer-bar">
-    <div class="viewer-title" id="viewer-title"></div>
-    <div class="viewer-controls">
-      <button class="ctrl-btn" id="prev-btn" title="Previous page" disabled>&#8249;</button>
-      <div class="page-info" id="page-info">Page 1 / 1</div>
-      <button class="ctrl-btn" id="next-btn" title="Next page">&#8250;</button>
-      <button class="close-btn" id="close-btn" title="Close">&#10005;</button>
-    </div>
-  </div>
-  <div class="viewer-canvas-wrap">
-    <div class="viewer-loading" id="viewer-loading">Loading catalog…</div>
-    <canvas id="pdf-canvas" style="display:none;"></canvas>
-  </div>
-</div>
-
-<!-- ── PDF.js CDN ───────────────────────────────────────── -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script>
-  /* ════════════════════════════════════════════════
-     ▶  CONFIGURE YOUR CATALOGS HERE
-     ════════════════════════════════════════════════
-     Add or remove entries from this array.
-     - file: path to your PDF (relative to this HTML file)
-     - title: display name
-     - description: short subtitle shown on card
-     - icon: any emoji that fits your product category
-  */
-  const CATALOGS = [
-    {
-      file: "Product Card.pdf",
-      title: "General Product Catalog",
-      description: "Complete pharmaceutical product range",
-      icon: "💊"
-    },
-    {
-      file: "catalog2.pdf",
-      title: "Nutraceuticals Range",
-      description: "Health & wellness supplement portfolio",
-      icon: "🌿"
-    },
-    {
-      file: "catalog3.pdf",
-      title: "Dermatology Products",
-      description: "Skincare & dermatological formulations",
-      icon: "🧴"
-    },
-    {
-      file: "catalog4.pdf",
-      title: "Paediatric Formulations",
-      description: "Medicines crafted for children's health",
-      icon: "👶"
-    }
-  ];
-  /* ════════════════════════════════════════════════ */
-
-  // Build catalog cards
-  const grid = document.getElementById('catalog-grid');
-  CATALOGS.forEach((cat, i) => {
-    const card = document.createElement('div');
-    card.className = 'catalog-card';
-    card.setAttribute('tabindex', '0');
-    card.setAttribute('role', 'button');
-    card.setAttribute('aria-label', `Open ${cat.title}`);
-    card.innerHTML = `
+    // Build catalog cards
+    const grid = document.getElementById('catalog-grid');
+    CATALOGS.forEach((cat, i) => {
+      const card = document.createElement('div');
+      card.className = 'catalog-card';
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', `Open ${cat.title}`);
+      card.innerHTML = `
       <div class="card-cover">
         <span class="card-cover-num">0${i + 1}</span>
         <span class="card-cover-icon">${cat.icon}</span>
@@ -483,79 +506,80 @@
         <div class="card-btn">View Catalog <span>→</span></div>
       </div>
     `;
-    card.addEventListener('click', () => openPDF(cat));
-    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openPDF(cat); });
-    grid.appendChild(card);
-  });
+      card.addEventListener('click', () => openPDF(cat));
+      card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openPDF(cat); });
+      grid.appendChild(card);
+    });
 
-  // ── PDF.js setup ──────────────────────────────────────
-  pdfjsLib.GlobalWorkerOptions.workerSrc =
-    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    // ── PDF.js setup ──────────────────────────────────────
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
-  let pdfDoc = null, currentPage = 1;
-  const overlay    = document.getElementById('viewer');
-  const canvas     = document.getElementById('pdf-canvas');
-  const ctx        = canvas.getContext('2d');
-  const pageInfo   = document.getElementById('page-info');
-  const prevBtn    = document.getElementById('prev-btn');
-  const nextBtn    = document.getElementById('next-btn');
-  const closeBtn   = document.getElementById('close-btn');
-  const loading    = document.getElementById('viewer-loading');
-  const titleEl    = document.getElementById('viewer-title');
+    let pdfDoc = null, currentPage = 1;
+    const overlay = document.getElementById('viewer');
+    const canvas = document.getElementById('pdf-canvas');
+    const ctx = canvas.getContext('2d');
+    const pageInfo = document.getElementById('page-info');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const closeBtn = document.getElementById('close-btn');
+    const loading = document.getElementById('viewer-loading');
+    const titleEl = document.getElementById('viewer-title');
 
-  function renderPage(num) {
-    pdfDoc.getPage(num).then(page => {
-      const vp = page.getViewport({ scale: Math.min(1.6, (window.innerWidth - 48) / page.getViewport({ scale: 1 }).width) });
-      canvas.width  = vp.width;
-      canvas.height = vp.height;
-      page.render({ canvasContext: ctx, viewport: vp }).promise.then(() => {
-        loading.style.display  = 'none';
-        canvas.style.display   = 'block';
-        pageInfo.textContent   = `Page ${num} / ${pdfDoc.numPages}`;
-        prevBtn.disabled       = num <= 1;
-        nextBtn.disabled       = num >= pdfDoc.numPages;
+    function renderPage(num) {
+      pdfDoc.getPage(num).then(page => {
+        const vp = page.getViewport({ scale: Math.min(1.6, (window.innerWidth - 48) / page.getViewport({ scale: 1 }).width) });
+        canvas.width = vp.width;
+        canvas.height = vp.height;
+        page.render({ canvasContext: ctx, viewport: vp }).promise.then(() => {
+          loading.style.display = 'none';
+          canvas.style.display = 'block';
+          pageInfo.textContent = `Page ${num} / ${pdfDoc.numPages}`;
+          prevBtn.disabled = num <= 1;
+          nextBtn.disabled = num >= pdfDoc.numPages;
+        });
       });
-    });
-  }
-
-  function openPDF(cat) {
-    overlay.classList.add('active');
-    document.body.style.overflow = 'hidden';
-    titleEl.textContent    = cat.title;
-    canvas.style.display   = 'none';
-    loading.style.display  = 'block';
-    loading.textContent    = 'Loading catalog…';
-    currentPage = 1;
-
-    pdfjsLib.getDocument(cat.file).promise.then(pdf => {
-      pdfDoc = pdf;
-      renderPage(currentPage);
-    }).catch(() => {
-      loading.textContent = '⚠ Could not load PDF. Make sure the file is in the same folder as this HTML.';
-    });
-  }
-
-  function closePDF() {
-    overlay.classList.remove('active');
-    document.body.style.overflow = '';
-    pdfDoc = null;
-  }
-
-  prevBtn.addEventListener('click', () => { if (currentPage > 1) renderPage(--currentPage); });
-  nextBtn.addEventListener('click', () => { if (pdfDoc && currentPage < pdfDoc.numPages) renderPage(++currentPage); });
-  closeBtn.addEventListener('click', closePDF);
-  overlay.addEventListener('keydown', e => { if (e.key === 'Escape') closePDF(); });
-
-  // Swipe support on mobile
-  let touchStartX = 0;
-  overlay.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
-  overlay.addEventListener('touchend', e => {
-    const dx = e.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(dx) > 60) {
-      if (dx < 0 && currentPage < (pdfDoc?.numPages || 1)) renderPage(++currentPage);
-      if (dx > 0 && currentPage > 1) renderPage(--currentPage);
     }
-  });
-</script>
+
+    function openPDF(cat) {
+      overlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      titleEl.textContent = cat.title;
+      canvas.style.display = 'none';
+      loading.style.display = 'block';
+      loading.textContent = 'Loading catalog…';
+      currentPage = 1;
+
+      pdfjsLib.getDocument(cat.file).promise.then(pdf => {
+        pdfDoc = pdf;
+        renderPage(currentPage);
+      }).catch(() => {
+        loading.textContent = '⚠ Could not load PDF. Make sure the file is in the same folder as this HTML.';
+      });
+    }
+
+    function closePDF() {
+      overlay.classList.remove('active');
+      document.body.style.overflow = '';
+      pdfDoc = null;
+    }
+
+    prevBtn.addEventListener('click', () => { if (currentPage > 1) renderPage(--currentPage); });
+    nextBtn.addEventListener('click', () => { if (pdfDoc && currentPage < pdfDoc.numPages) renderPage(++currentPage); });
+    closeBtn.addEventListener('click', closePDF);
+    overlay.addEventListener('keydown', e => { if (e.key === 'Escape') closePDF(); });
+
+    // Swipe support on mobile
+    let touchStartX = 0;
+    overlay.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
+    overlay.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 60) {
+        if (dx < 0 && currentPage < (pdfDoc?.numPages || 1)) renderPage(++currentPage);
+        if (dx > 0 && currentPage > 1) renderPage(--currentPage);
+      }
+    });
+  </script>
 </body>
+
 </html>
